@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostor | Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div id="app">
+        
+        <section id="screen-home" class="game-screen active-screen">
+            <div class="menu-container">
+                <h1 class="game-title">IMPOSTOR</h1>
+                <div class="button-group">
+                    <button class="menu-button primary-button" id="btn-jugar">
+                        JUGAR
+                    </button>
+                    </div>
+            </div>
+        </section>
+        
+        <section id="screen-setup" class="game-screen">
+            <header class="game-header">
+                <span class="header-title">Opciones del Juego</span>
+                <button class="back-icon-button" id="btn-setup-back-icon">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </header>
+
+            <div class="options-container">
+                
+                <div class="option-item">
+                    <label for="num-players">Cantidad de Jugadores:</label>
+                    <input type="number" id="num-players" min="3" max="20" value="5" class="input-control">
+                </div>
+
+                <div class="option-item">
+                    <label for="game-theme">Tema del Juego:</label>
+                    <select id="game-theme" class="input-control">
+                        <option value="futbolistas">Futbolistas</option>
+                    </select>
+                </div>
+                
+                <div class="option-item">
+                    <label for="num-impostors">Número de Impostores:</label>
+                    <input type="number" id="num-impostors" min="1" max="5" value="1" class="input-control"> 
+                </div>
+
+                <hr class="separator">
+
+                <button class="menu-button primary-button" id="btn-iniciar-juego">
+                    INICIAR JUEGO
+                </button>
+                
+            </div>
+        </section>
+
+        <section id="screen-game-start" class="game-screen">
+            <header class="game-header">
+                <span class="header-title" id="player-turn-indicator">TURNO JUGADOR 1</span>
+                <button class="back-icon-button" id="btn-game-exit">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </header>
+
+            <div class="game-area-container">
+                
+                <div class="card-display" id="card-display">
+                    <div class="card-cover" id="card-cover">
+                        
+                    </div>
+
+                    <div class="card-content">
+                        <p class="role-text" id="player-role-display">ROL/PALABRA</p>
+                    </div>
+                </div>
+
+                <div class="game-button-group">
+                    <button class="menu-button primary-button" id="btn-action-role">
+                        MOSTRAR
+                    </button>
+                    <button class="menu-button secondary-button" id="btn-next-turn" disabled>
+                        SIGUIENTE TURNO
+                    </button>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="screen-summary" class="game-screen">
+            <div class="options-container summary-card">
+                <h2 class="section-title">RONDA FINALIZADA</h2>
+                <p class="summary-info" id="final-word-display">La palabra era: <span class="highlight-text">...</span></p>
+                <p class="summary-info" id="summary-impostor-count">Número de impostores: <span class="highlight-text">...</span></p>
+
+                <hr class="separator">
+
+                <div class="button-group">
+                    <button class="menu-button primary-button" id="btn-restart-game">
+                        VOLVER A JUGAR
+                    </button>
+                    <button class="menu-button secondary-button" id="btn-back-to-menu">
+                        VOLVER AL MENÚ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="screen-options" class="game-screen">
+            <div class="options-container">
+                <h2 class="section-title">OPCIONES AVANZADAS</h2>
+                <p class="placeholder-text">Configuración de idioma, sonido, etc. (En desarrollo).</p>
+                <button class="menu-button secondary-button back-button" id="btn-options-back">
+                    VOLVER AL MENÚ
+                </button>
+            </div>
+        </section>
+
+
+    </div> 
+    <script src="script.js"></script>
+
+</body>
+</html>

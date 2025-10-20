@@ -1,0 +1,336 @@
+/* --------------------
+   ESTILOS GENERALES Y RESET
+   -------------------- */
+:root {
+    /* Variables de color para fácil modificación */
+    --color-fondo: #1a1a2e; /* Azul oscuro elegante */
+    --color-primario: #00bcd4; /* Azul cian brillante para JUGAR/Mostrar */
+    --color-secundario: #607d8b; /* Gris azulado suave para OPCIONES/Volver */
+    --color-texto: #e4e6eb; /* Blanco suave */
+    --color-hover: #00e5ff; /* Color de realce al pasar el ratón */
+    --color-tarjeta: #24243e; /* Fondo de contenedores */
+    --color-error: #e53935; /* Rojo para el icono de volver */
+    --color-impostor: #ff6347; /* Rojo intenso para el rol de impostor */
+    --color-cover: #0d47a1; /* Azul de la tapa de la carta */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    /* Centrado en Body */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+/* --------------------
+   MANEJO DE PANTALLAS (SMOOTH TRANSITION)
+   -------------------- */
+#app {
+    width: 100%;
+    height: 100vh;
+    position: relative; 
+}
+
+.game-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    opacity: 0;
+    pointer-events: none; 
+    transform: translateX(100%); 
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    z-index: 1; 
+}
+
+.active-screen {
+    opacity: 1;
+    pointer-events: all; 
+    transform: translateX(0); 
+    z-index: 10;
+}
+
+/* --------------------
+   PANTALLA HOME (INICIO)
+   -------------------- */
+
+.game-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInDown 1s ease-out 0.2s forwards;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    /* CENTRADO DE BOTONES: Aseguramos que el contenido esté centrado */
+    align-items: center; 
+    gap: 20px;
+    opacity: 0;
+    animation: fadeInScale 0.6s ease-out 0.8s forwards;
+}
+
+/* --------------------
+   BARRA SUPERIOR (HEADER) EN PANTALLAS SECUNDARIAS
+   -------------------- */
+.game-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: var(--color-tarjeta);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 15;
+}
+
+.header-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primario);
+}
+
+.back-icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--color-error); 
+    transition: transform 0.2s ease-out; 
+}
+
+.back-icon-button:hover {
+    transform: scale(1.1);
+}
+
+/* --------------------
+   PANTALLA PARTIDA POR TURNOS (screen-game-start)
+   -------------------- */
+#screen-game-start {
+    padding-top: 80px; 
+}
+
+.game-area-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* Estilo de la carta central (tapada) */
+.card-display {
+    position: relative; 
+    width: 100%;
+    max-width: 400px;
+    height: 250px;
+    background-color: var(--color-tarjeta);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    overflow: hidden; 
+}
+
+/* Tapa Azul */
+.card-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-cover); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    cursor: pointer;
+    z-index: 5; 
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out; 
+}
+
+.card-cover.hidden {
+    opacity: 0;
+    transform: scale(1.1); 
+    pointer-events: none;
+}
+
+/* Contenido dentro de la carta (lo que se revela) */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    padding: 20px;
+    transition: background-color 0.5s ease; 
+}
+
+.role-label {
+    display: none; 
+}
+
+.role-text {
+    font-size: 3rem; 
+    font-weight: 800;
+    color: var(--color-texto);
+    word-break: break-word; 
+    padding: 0 10px;
+}
+
+.is-impostor {
+    background-color: var(--color-impostor);
+}
+.is-impostor .role-text {
+    color: white;
+}
+
+
+.game-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 250px; 
+}
+
+/* --------------------
+   PANTALLA RESUMEN FINAL
+   -------------------- */
+.summary-info {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.highlight-text {
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+.summary-card .button-group {
+    /* Resetea la animación de entrada para esta pantalla */
+    animation: none;
+    opacity: 1;
+    margin-top: 30px;
+    gap: 10px;
+}
+
+/* --------------------
+   CONTENEDOR DE OPCIONES
+   -------------------- */
+.options-container {
+    background-color: var(--color-tarjeta); 
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 550px; 
+    text-align: center;
+    margin-top: 60px; 
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+label {
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-right: 15px;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.input-control {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    border: 1px solid var(--color-secundario);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 1.1rem;
+    width: 150px; 
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+
+.input-control:focus {
+    border-color: var(--color-primario);
+    outline: none;
+}
+
+/* Separador (Línea) */
+.separator {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0));
+    margin: 15px 0 30px 0; 
+}
+
+/* --------------------
+   ESTILO DE LOS BOTONES
+   -------------------- */
+.menu-button {
+    width: 250px; padding: 15px 30px; border: none; border-radius: 12px; cursor: pointer; font-size: 1.2rem; font-weight: 600; text-transform: uppercase; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); transition: all 0.3s ease-out;
+}
+.primary-button { background-color: var(--color-primario); color: var(--color-fondo); }
+.secondary-button { background-color: var(--color-secundario); color: var(--color-texto); }
+.menu-button:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); }
+.primary-button:hover { background-color: var(--color-hover); }
+.secondary-button:hover { background-color: #78909c; }
+
+/* Deshabilitado */
+.menu-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* --------------------
+   ANIMACIONES
+   -------------------- */
+@keyframes fadeInDown {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
